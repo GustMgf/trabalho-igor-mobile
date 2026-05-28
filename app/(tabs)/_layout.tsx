@@ -1,33 +1,53 @@
+import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
-import React from 'react';
+import { Platform } from 'react-native';
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+const androidHeaderStatusBarHeight = Platform.OS === 'android' ? 28 : undefined;
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
+        headerStatusBarHeight: androidHeaderStatusBarHeight,
+        headerStyle: { backgroundColor: '#f7f2e8' },
+        headerTintColor: '#2f3a2f',
+        headerTitleStyle: { fontWeight: '900' },
+        tabBarActiveTintColor: '#476247',
+        tabBarInactiveTintColor: '#7b857b',
+        tabBarLabelStyle: { fontSize: 12, fontWeight: '900' },
+        tabBarStyle: {
+          backgroundColor: '#fffaf1',
+          borderTopColor: '#eadfcf',
+          height: 64,
+          paddingBottom: 8,
+          paddingTop: 8,
+        },
       }}>
       <Tabs.Screen
-        name="index"
+        name="home"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons color={color} name="home" size={size} />
+          ),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="books"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Livros',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons color={color} name="book" size={size} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: 'Perfil',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons color={color} name="person" size={size} />
+          ),
         }}
       />
     </Tabs>
